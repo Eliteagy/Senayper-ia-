@@ -30,8 +30,7 @@ export default function AdminDashboard() {
 
   const fetchLeads = async () => {
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-      const res = await fetch(`${apiUrl}/api/leads`);
+      const res = await fetch(`/api/leads`);
       const data = await res.json();
       setLeads(data);
     } catch (error) {
@@ -43,7 +42,7 @@ export default function AdminDashboard() {
 
   const fetchMessages = async (leadId: string) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/leads/${leadId}/messages`);
+      const res = await fetch(`/api/leads/${leadId}/messages`);
       const data = await res.json();
       setMessages(data);
     } catch (error) {
